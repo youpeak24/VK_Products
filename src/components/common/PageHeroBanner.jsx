@@ -5,7 +5,7 @@ import {
 } from '@/components/animations/MotionPrimitives';
 
 /**
- * Reusable editorial hero banner for internal pages (About, Herbal Heritage,
+ * Reusable editorial hero banner for internal pages (Herbal Heritage,
  * Product Packs, Gallery, FAQ, Contact, Legal).
  * Guarantees one clean H1 per page.
  */

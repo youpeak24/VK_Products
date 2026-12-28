@@ -30,7 +30,7 @@ export function Footer() {
             <p className="eyebrow-gold">{siteConfig.brand.tagline}</p>
             <p className="text-sm">
               Founder:{' '}
-              <Link to="/about#founder" className="font-semibold text-[#0B6E50] hover:text-accent">
+              <Link to="/#founder" className="font-semibold text-[#0B6E50] hover:text-accent">
                 {founder.name}
               </Link>
             </p>

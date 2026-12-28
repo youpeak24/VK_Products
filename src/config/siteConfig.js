@@ -57,7 +57,6 @@ export const siteConfig = {
 
   navigation: [
     { label: 'Home', path: '/', primary: true },
-    { label: 'About Us', path: '/about', primary: true },
     { label: 'Products', path: '/#all-products', primary: true },
     { label: 'Navjeevan', path: '/navjeevan' },
     { label: 'Product Packs', path: '/product-packs' },

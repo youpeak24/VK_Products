@@ -18,7 +18,6 @@ Official corporate informational and product showcase website for **VK Products*
 ## Available Routes
 
 - `/` — Home (Hero, Brand Intro, Product Spotlight, Ayurvedic Heritage, Pack Showcase, Gallery Preview, FAQ Preview, Contact CTA, Footer)
-- `/about` — About VK Products
 - `/navjeevan` — NAVJEEVAN Product Showcase & Informational Pack Selector
 - `/herbal-heritage` — Educational Guide to Traditional Lehyam Heritage
 - `/product-packs` — 250 g Starter, 750 g Standard & 1 kg Extended Pack Comparisons

@@ -10,7 +10,6 @@ import { InstallAppButton } from '@/components/common/InstallAppButton';
 
 const routeImporters = {
   Home: () => import('@/pages/Home'),
-  About: () => import('@/pages/About'),
   Navjeevan: () => import('@/pages/Navjeevan'),
   HerbalHeritage: () => import('@/pages/HerbalHeritage'),
   ProductPacks: () => import('@/pages/ProductPacks'),
@@ -24,7 +23,6 @@ const routeImporters = {
 };
 
 const Home = lazy(routeImporters.Home);
-const About = lazy(routeImporters.About);
 const Navjeevan = lazy(routeImporters.Navjeevan);
 const HerbalHeritage = lazy(routeImporters.HerbalHeritage);
 const ProductPacks = lazy(routeImporters.ProductPacks);
@@ -82,7 +80,6 @@ function AnimatedRoutes() {
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
             <Route path="/navjeevan" element={<Navjeevan />} />
             <Route path="/herbal-heritage" element={<HerbalHeritage />} />
             <Route path="/product-packs" element={<ProductPacks />} />

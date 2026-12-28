@@ -65,7 +65,7 @@ export default function Home() {
 
       <ProductHighlightsSection onSelectPack={setSelectedPack} />
 
-      {/* About */}
+      {/* Brand intro */}
       <section className="bg-[#FFFFFF] text-[#17332B] pb-4">
         <div className="vk-container grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
@@ -75,9 +75,6 @@ export default function Home() {
               cosmetics, shown clearly and without exaggerated or medical claims.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <MagneticButton to="/about" variant="forest">
-                <span>About us</span>
-              </MagneticButton>
               <MagneticButton to="/herbal-heritage" variant="outlineForest">
                 <span>Herbal heritage</span>
               </MagneticButton>

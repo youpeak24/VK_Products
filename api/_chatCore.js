@@ -53,7 +53,7 @@ export function buildVerifiedFallbackReply(userText = '') {
   }
 
   if (/\b(founder|founded|owner|ceo|vijay|krishnan)\b/.test(q)) {
-    return 'The founder of VK Products is S Vijay Krishnan, based in Chennai. He has been the CEO of Youpeak Tech since 2023, and worked in film as a co-producer and chairman from 2021 to 2023. You can read more on the About Us page.';
+    return 'The founder of VK Products is S Vijay Krishnan, based in Chennai. He has been the CEO of Youpeak Tech since 2023, and worked in film as a co-producer and chairman from 2021 to 2023. You can read more in the founder section on the Home page.';
   }
 
   if (/\b(purse|wallet|belt|belts|cosmetic|cosmetics|ladies|gents|bag)\b/.test(q)) {
