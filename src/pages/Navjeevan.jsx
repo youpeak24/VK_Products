@@ -1,0 +1,361 @@
+import React, { useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Keyboard, A11y } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { ArrowRight, Info, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { SeoHead } from '@/components/common/SeoHead';
+import {
+  EditorialReveal,
+  GoldHairline,
+} from '@/components/animations/MotionPrimitives';
+import { MagneticButton } from '@/components/common/MagneticButton';
+import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
+import { ContactCtaSection } from '@/components/sections/ContactCtaSection';
+import { featuredProduct } from '@/data/products';
+
+const gallerySlides = [
+  {
+    src: '/images/products/hero-navjeevan.webp',
+    width: 1344,
+    height: 756,
+    alt: 'NAVJEEVAN traditional Ayurvedic herbal lehyam in a handcrafted hammered brass katori bowl',
+    caption: 'Traditional hammered brass bowl presentation',
+  },
+  {
+    src: '/images/products/lehyam-closeup.webp',
+    width: 864,
+    height: 1152,
+    alt: 'Macro study of rich glossy dark-brown herbal lehyam texture on antique brass spoon',
+    caption: 'Close-up study of semi-solid herbal lehyam consistency',
+  },
+  {
+    src: '/images/gallery/gallery-mortar-craft.webp',
+    width: 864,
+    height: 1152,
+    alt: 'Granite mortar, pestle, and hammered brass bowl of herbal lehyam arranged on dark forest stone',
+    caption: 'Artisanal vessels and traditional presentation environment',
+  },
+  {
+    src: '/images/products/pack-250g-starter.webp',
+    width: 864,
+    height: 1152,
+    alt: 'Illustrative presentation of the 250 g Starter Pack format',
+    caption: '250 g Starter Pack — Illustrative visual composition',
+  },
+  {
+    src: '/images/products/pack-750g-standard.webp',
+    width: 864,
+    height: 1152,
+    alt: 'Illustrative presentation of the 750 g Standard Pack format',
+    caption: '750 g Standard Pack — Illustrative visual composition',
+  },
+  {
+    src: '/images/products/pack-1kg-extended.webp',
+    width: 864,
+    height: 1152,
+    alt: 'Illustrative presentation of the 1 kg Extended Pack format',
+    caption: '1 kg Extended Pack — Illustrative visual composition',
+  },
+];
+
+export default function Navjeevan() {
+  const [selectedPackId, setSelectedPackId] = useState(featuredProduct.packs[0].id);
+  const activePack =
+    featuredProduct.packs.find((p) => p.id === selectedPackId) ||
+    featuredProduct.packs[0];
+
+  const productAccordions = [
+    {
+      id: 'format-texture',
+      category: 'Product Characteristics',
+      question: 'Traditional Format, Texture & Appearance',
+      answer:
+        'NAVJEEVAN is presented in the classical Indian lehyam format — a dense, smooth, dark-amber semi-solid botanical preserve prepared to maintain a cohesive consistency.',
+    },
+    {
+      id: 'ingredients-disclosure',
+      category: 'Confirmed Ingredients',
+      question: 'Ingredient Information Status',
+      answer: featuredProduct.confirmedDisclosures.ingredientsSummary,
+    },
+    {
+      id: 'storage-usage',
+      category: 'Handling & Guidance',
+      question: 'Storage & Usage Information',
+      answer: `${featuredProduct.confirmedDisclosures.storageSummary} ${featuredProduct.confirmedDisclosures.usageSummary}`,
+    },
+    {
+      id: 'label-info',
+      category: 'Product Documentation',
+      question: 'Official Product Label Information',
+      answer: featuredProduct.confirmedDisclosures.labelSummary,
+    },
+  ];
+
+  return (
+    <>
+      <SeoHead
+        title="NAVJEEVAN — Traditional Ayurvedic Herbal Lehyam"
+        description="Explore NAVJEEVAN by VK Products: traditional Ayurvedic herbal lehyam showcase, texture study, and factual informational pack sizes (250 g, 750 g, 1 kg)."
+        canonicalPath="/navjeevan"
+        includeProductSchema
+      />
+
+      {/* Full-Width Product Hero */}
+      <section className="relative overflow-hidden vk-glow text-[#17332B] pt-32 pb-14 md:pt-36 md:pb-16">
+        <div className="vk-container relative z-10">
+          <p className="eyebrow-gold">VK Products — Featured Product Showcase</p>
+          <h1 className="mt-3 heading-hero text-vk-gradient w-fit">NAVJEEVAN</h1>
+          <p className="mt-3 font-display text-2xl sm:text-3xl text-[#0B6E50]">
+            {featuredProduct.category}
+          </p>
+          <GoldHairline leftAligned className="my-7 w-44" />
+          <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#17332B]/80">
+            {featuredProduct.editorialIntro}
+          </p>
+        </div>
+      </section>
+
+      {/* Interactive Product Gallery + Informational Pack Selector */}
+      <section className="bg-[#FFFFFF] text-[#17332B] py-16 md:py-20">
+        <div className="vk-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            {/* Swiper Product Gallery */}
+            <div className="lg:col-span-6">
+              <div className="relative border border-[#3CC9A3]/40 bg-vk-gradient p-2.5 sm:p-3 rounded-3xl">
+                <Swiper
+                  modules={[Navigation, Pagination, Keyboard, A11y]}
+                  spaceBetween={16}
+                  slidesPerView={1}
+                  keyboard={{ enabled: true }}
+                  pagination={{ clickable: true }}
+                  navigation={{
+                    prevEl: '.navjeevan-swiper-prev',
+                    nextEl: '.navjeevan-swiper-next',
+                  }}
+                  className="vk-swiper"
+                >
+                  {gallerySlides.map((slide) => (
+                    <SwiperSlide key={slide.src}>
+                      <div className="aspect-[4/5] sm:aspect-[5/5] overflow-hidden bg-vk-gradient rounded-2xl">
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          width={slide.width}
+                          height={slide.height}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <p className="pt-3 pb-8 px-2 text-xs text-[#FFFFFF]/80 text-center bg-vk-gradient">
+                        {slide.caption}
+                      </p>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+
+                {/* Accessible Custom Slider Arrows */}
+                <button
+                  type="button"
+                  aria-label="Previous product photograph"
+                  className="navjeevan-swiper-prev absolute left-5 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center bg-[#07503C]/80 border border-[#3CC9A3]/45 text-[#FFFFFF] hover:bg-[#3CC9A3] hover:text-[#07503C] transition-colors rounded-full"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next product photograph"
+                  className="navjeevan-swiper-next absolute right-5 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center bg-[#07503C]/80 border border-[#3CC9A3]/45 text-[#FFFFFF] hover:bg-[#3CC9A3] hover:text-[#07503C] transition-colors rounded-full"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+              <p className="mt-3 text-xs text-[#17332B]/65">
+                Note: All visuals are for demo only. The actual product may vary slightly.
+              </p>
+            </div>
+
+            {/* Informational Pack Selector & Specs */}
+            <div className="lg:col-span-6 space-y-8">
+              <EditorialReveal>
+                <p className="eyebrow-gold">Informational Pack Selector</p>
+                <h2 className="mt-2 heading-sub text-[#0B6E50]">
+                  Select a Net Weight Format to View Details
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#17332B]/75">
+                  See the details of each pack size below. This website is for showcase
+                  only: no orders, no delivery and no prices.
+                </p>
+
+                {/* Interactive Pack Buttons */}
+                <div
+                  role="tablist"
+                  aria-label="Select NAVJEEVAN pack format"
+                  className="mt-6 grid grid-cols-3 gap-3"
+                >
+                  {featuredProduct.packs.map((pack) => {
+                    const isSelected = pack.id === activePack.id;
+                    return (
+                      <button
+                        key={pack.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setSelectedPackId(pack.id)}
+                        className={`flex flex-col items-start p-4 border text-left transition-all duration-300 min-h-[76px] rounded-3xl ${
+                          isSelected
+                            ? 'bg-[#0B6E50] text-[#FFFFFF] border-[#3CC9A3]'
+                            : 'bg-[#F0FAF8]/70 text-[#0B6E50] border-[#0B6E50]/20 hover:border-[#3CC9A3]'
+                        }`}
+                      >
+                        <span
+                          className={`text-xs ${
+                            isSelected ? 'text-[#D3F8EA]' : 'text-accent'
+                          }`}
+                        >
+                          {pack.weight}
+                        </span>
+                        <span className="mt-1 font-display text-lg sm:text-xl leading-tight">
+                          {pack.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Selected Pack Information Panel */}
+                <div
+                  role="tabpanel"
+                  aria-label={`${activePack.name} specifications`}
+                  className="mt-6 border border-[#3CC9A3]/40 bg-[#F0FAF8]/65 p-6 sm:p-8 space-y-6 rounded-3xl"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#0B6E50]/15 pb-5">
+                    <div>
+                      <p className="text-xs text-accent font-semibold">
+                        {activePack.palette.label}
+                      </p>
+                      <h3 className="mt-1 font-display text-3xl text-[#0B6E50]">
+                        {activePack.name} — <span className="font-numeric">{activePack.weight}</span>
+                      </h3>
+                    </div>
+                    <img
+                      src={activePack.image}
+                      alt={activePack.imageAlt}
+                      width={activePack.imageWidth || 864}
+                      height={activePack.imageHeight || 1152}
+                      className="h-20 w-20 object-cover border border-[#3CC9A3]/40 shrink-0"
+                    />
+                  </div>
+
+                  <p className="text-sm sm:text-base leading-relaxed text-[#17332B]/80">
+                    {activePack.factualSummary}
+                  </p>
+
+                  <dl className="divide-y divide-[#0B6E50]/15 border-y border-[#0B6E50]/15 text-sm">
+                    {activePack.specifications.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="flex items-center justify-between py-2.5"
+                      >
+                        <dt className="text-[#17332B]/65">{spec.label}</dt>
+                        <dd className="font-medium text-[#0B6E50]">{spec.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#17332B]/75">
+                    <Info className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                    <span>{activePack.notes[0]}</span>
+                  </div>
+                </div>
+
+                {/* Enquiry CTA */}
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <MagneticButton
+                    to={`/contact?pack=${encodeURIComponent(`${activePack.name} (${activePack.weight})`)}`}
+                    variant="forest"
+                  >
+                    <span>Enquire About {activePack.weight} Pack</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </MagneticButton>
+                  <Link
+                    to="/product-packs"
+                    className="text-xs font-semibold text-[#0B6E50] hover:text-accent transition-colors py-2"
+                  >
+                    Side-by-Side Pack Guide →
+                  </Link>
+                </div>
+              </EditorialReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Format Highlights Grid */}
+      <section className="bg-vk-gradient text-[#FFFFFF] py-20 md:py-24">
+        <div className="vk-container">
+          <EditorialReveal className="max-w-2xl mb-12">
+            <p className="eyebrow-gold">Product Identity</p>
+            <h2 className="mt-3 heading-section text-[#FFFFFF]">
+              Texture, Presentation &amp; Overview
+            </h2>
+          </EditorialReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredProduct.formatHighlights.map((item, idx) => (
+              <EditorialReveal
+                key={item.title}
+                delay={idx * 0.08}
+                className="border border-[#3CC9A3]/30 bg-[#07503C]/60 p-7 rounded-3xl"
+              >
+                <span className="font-numeric text-xs text-accent">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-3 font-display text-2xl text-[#D3F8EA]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#FFFFFF]/75">
+                  {item.detail}
+                </p>
+              </EditorialReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Information Accordion */}
+      <section className="bg-[#FFFFFF] text-[#17332B] py-16 md:py-20">
+        <div className="vk-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4 space-y-5">
+              <EditorialReveal>
+                <p className="eyebrow-gold">Verified Disclosures</p>
+                <h2 className="mt-3 heading-section text-[#0B6E50]">
+                  Product Information &amp; Documentation
+                </h2>
+                <GoldHairline leftAligned className="my-6 w-32" />
+                <p className="text-sm leading-relaxed text-[#17332B]/75">
+                  Detailed botanical composition, storage instructions, and label
+                  specifications appear strictly once formally confirmed by VK Products.
+                </p>
+                <DisclaimerNotice className="mt-4" />
+              </EditorialReveal>
+            </div>
+
+            <div className="lg:col-span-8">
+              <FaqAccordion items={productAccordions} defaultOpenIndex={0} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactCtaSection
+        heading="Request Official Product Documentation"
+        description="Reach VK Products for formal specification queries regarding NAVJEEVAN and its 250 g, 750 g, or 1 kg pack options."
+      />
+    </>
+  );
+}
